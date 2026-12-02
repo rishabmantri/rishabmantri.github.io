@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Scaling Vine Recommendations 5× — Rishab Mantri</title>
+<meta name="description" content="Led 5 engineers to re-architect Amazon Vine's recommendation data plane (DynamoDB + Elasticsearch) with a zero-downtime cutover, scaling the program 5× in reviewers and 8× in enrollments." />
+<meta property="og:title" content="Scaling Vine Recommendations 5× — case study by Rishab Mantri" />
+<meta property="og:description" content="Led 5 engineers to re-architect Amazon Vine's recommendation data plane (DynamoDB + Elasticsearch) with a zero-downtime cutover, scaling the program 5× in reviewers and 8× in enrollments." />
+<script>
+  (function(){ var r=document.documentElement,s; try{s=localStorage.getItem('theme');}catch(e){}
+    if(s) r.setAttribute('data-theme',s);
+    else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches) r.setAttribute('data-theme','dark'); })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="case.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a href="../index.html" class="brand"><b>RM</b>&nbsp;Rishab Mantri</a>
+    <div class="topbar-tools">
+      <a class="back" href="../index.html#projects">← <span class="long">all </span>projects</a>
+      <button class="icon-btn" id="theme" aria-label="Toggle dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+
+  <section class="case-head">
+    <span class="eyebrow">Case study 01 / 06</span>
+    <h1>Scaling Vine Recommendations 5×</h1>
+    <p class="lede">As Amazon Vine grew, a legacy backend turned growth into contention: reviewers raced for the same scarce items at the same moment, and most of them lost. I designed the new recommendation data plane and led <strong style="color:var(--ink)">5 engineers</strong> through a <strong style="color:var(--ink)">zero-downtime cutover</strong> that carried the program to 250K reviewers and 4.5M enrollments across 11 marketplaces.</p>
+    <dl class="facts"><div><dt>Role</dt><dd>System designer &amp; tech lead (HLD + LLD)</dd></div><div><dt>Team</dt><dd>5 engineers</dd></div><div><dt>Scope</dt><dd>11 marketplaces</dd></div><div><dt>Stack</dt><dd>DynamoDB · Elasticsearch · Kinesis · SQS · Lambda</dd></div></dl>
+  </section>
+  <div class="metrics"><div class="metric"><div class="num">8<span>×</span></div><div class="label">Product enrollments carried: 550K → 4.5M, across 11 marketplaces</div></div><div class="metric"><div class="num">99.99<span>%</span></div><div class="label">Availability at ~900 requests/sec and 80 ms p90</div></div><div class="metric"><div class="num">33<span>%</span></div><div class="label">Faster claims: 48 → 32 days average time-to-claim</div></div></div>
+
+  <section class="case-sec">
+    <div class="label"><span class="n">01</span><h2>Context</h2></div>
+    <div class="prose"><p><strong>Amazon Vine</strong> invites trusted reviewers, called Voices, to claim products for free in exchange for honest reviews. Those reviews help shoppers buy new products, which brings more sellers into the program.</p>
+<p><strong>Recommendations are the valve of that flywheel.</strong> A Voice can only review what they can claim. If recommendations don’t turn into claims, new products stay unreviewed, sellers see less value, and the loop slows down.</p>
+<p>The mandate was to support the program’s growth, with headroom for roughly 10× without another re-architecture, while keeping <strong>time-to-claim</strong> healthy and giving every Voice a fair shot at items.</p></div>
+  </section>
+
+  <section class="case-sec">
+    <div class="label"><span class="n">02</span><h2>The problem</h2></div>
+    <div class="prose"><p>Scaling made things worse, not better. The recommendation batch ran four times a day, and every recommendation in a run went live at the same instant. Voices learned the schedule, so <strong>four times a day thousands of them hit the same items</strong>, often with only a handful of units each, in the same second.</p>
+<p>Once an item’s units were gone, every further claim correctly failed. Nothing was broken, but Voices kept seeing items they could never actually get, the spikes were behind <strong>~30% of high-severity tickets</strong>, and the legacy relational database could only scale vertically.</p>
+<div class="callout"><p>The failures were the mathematically certain output of the design. The fix was to change the shape of demand, not to add hosts.</p></div></div>
+  </section>
+
+  <section class="case-sec">
+    <div class="label"><span class="n">03</span><h2>Options</h2></div>
+    <div class="prose"><table class="tbl">
+<tr><th>Option</th><th>Why / why not</th><th>Call</th></tr>
+<tr><td>Scale the existing DB</td><td>Bought time, but it only scales vertically, and it still couldn’t give Voices search or cheap pagination.</td><td><span class="verdict">Stopgap</span></td></tr>
+<tr><td>DynamoDB only</td><td>Great for durable writes and point reads, but no full-text search, no deep pagination and limited ad-hoc filter and sort.</td><td><span class="verdict">Not enough</span></td></tr>
+<tr><td>DynamoDB + Elasticsearch</td><td>Writes and truth in DynamoDB, reads served from Elasticsearch, each scaling independently. Every lever I needed lives on the read side.</td><td><span class="verdict yes">Chosen</span></td></tr>
+</table>
+<p>The core call was splitting reads from writes (a CQRS design). Search, filter and pagination traffic contending with claim writes on one store is what capped scalability. The cost I accepted was eventual consistency on the read side, bounded by stream monitoring and alarms.</p></div>
+  </section>
+
+  <section class="case-sec">
+    <div class="label"><span class="n">04</span><h2>Architecture</h2></div>
+    <div class="prose"><div class="flow" role="img" aria-label="Daily batch then Kinesis → SQS then Release check then DynamoDB then Elasticsearch"><div class="node"><b>Daily batch</b><small>generates recommendations</small></div><div class="arr" aria-hidden="true">→</div><div class="node"><b>Kinesis → SQS</b><small>ingest + release queue</small></div><div class="arr" aria-hidden="true">→</div><div class="node hl"><b>Release check</b><small>due? write : wait</small></div><div class="arr" aria-hidden="true">→</div><div class="node"><b>DynamoDB</b><small>source of truth</small></div><div class="arr" aria-hidden="true">→</div><div class="node"><b>Elasticsearch</b><small>search, filter, serve</small></div></div>
+<p class="flow-cap">Simplified. Every hop has a dead-letter queue; the read index cleans itself as records expire.</p>
+<ol>
+<li><strong>Ingestion pipeline.</strong> The batch lands in Kinesis, which gives replay and ordering, and is fanned out to an SQS queue. Before writing a recommendation, the pipeline checks whether the item still has units left; sold-out items are never indexed.</li>
+<li><strong>The queue is the scheduler.</strong> If a recommendation isn’t due yet, it goes back on the queue with a delay equal to the time remaining (capped at SQS’s 12-hour maximum). Each message wakes up once or twice in a day, with no cron jobs and no table scans.</li>
+<li><strong>A self-cleaning read layer.</strong> A DynamoDB stream keeps Elasticsearch in sync, indexing on writes and deleting on expiry through TTL. A bad record is isolated and sent to a dead-letter queue for replay, so it can’t block the stream.</li>
+<li><strong>Serverless where it pays.</strong> The write path runs on Lambda and on-demand DynamoDB, so it scales with volume without a capacity plan.</li>
+</ol></div>
+  </section>
+
+  <section class="case-sec">
+    <div class="label"><span class="n">05</span><h2>Fixing the spike</h2></div>
+    <div class="prose"><p>The biggest win came from fixing <em>when</em> recommendations go live, not from adding capacity. I consolidated the four daily runs into a single job that gives each recommendation its own release time across the day, and let the queue release each one on time.</p>
+<pre><span class="c">// before: 4 runs a day, everything live at run time</span>
+availableDate = jobRunTime              <span class="c">// 4 mass drops</span>
+
+<span class="c">// after: 1 run a day, each recommendation gets its own slot</span>
+offset        = hash(recommendationId) % windowLength
+availableDate = windowStart + offset</pre>
+<ul>
+<li><strong>Fair:</strong> hashing on the recommendation ID makes the release time a property of the item, so no Voice or marketplace systematically sees hot items first.</li>
+<li><strong>Deterministic:</strong> the same recommendation always lands in the same slot, so re-runs are idempotent and pagination stays stable. The data confirmed a near-uniform spread.</li>
+<li><strong>Safe:</strong> feature-flagged and change-managed, with a guardrail that Voice order volume must not drop.</li>
+</ul>
+<h3>Then: who competes, not just when</h3>
+<p>Staggering removed the synchronized spike, but scarce items still drew more Voices than units. Once the new platform was in place, I added <strong>relevance-based eligibility</strong> as a follow-up: a scarce item first opens to reviewers with the strongest track record in that category, and the pool widens over the following days. It reuses an existing per-category review-insightfulness score, is enforced as an Elasticsearch query filter, and its thresholds are configuration. It <strong>cut competition for scarce products by 90%</strong>. It came second deliberately, since per-reviewer filtering wasn’t practical on the old database.</p></div>
+  </section>
+
+  <section class="case-sec">
+    <div class="label"><span class="n">06</span><h2>Zero-downtime cutover</h2></div>
+    <div class="prose"><div class="flow" role="img" aria-label="Control then Shadow then Serve new then New only"><div class="node"><b>Control</b><small>old DB only</small></div><div class="arr" aria-hidden="true">→</div><div class="node"><b>Shadow</b><small>both run; compare results</small></div><div class="arr" aria-hidden="true">→</div><div class="node"><b>Serve new</b><small>fall back to old DB on error</small></div><div class="arr" aria-hidden="true">→</div><div class="node hl"><b>New only</b><small>fallback removed</small></div></div>
+<p class="flow-cap">One backend feature flag, dialed up marketplace by marketplace. Rollback is flipping the flag.</p>
+<p>The scariest failure in a source-of-truth swap is silently serving the wrong data. In <strong>shadow</strong> mode, both paths ran and I compared what each returned, especially that the new path was never empty when the old one wasn’t. In <strong>serve new</strong>, real traffic hit the new stack with the old database as a safety net. Only after that held up did the fallback go away.</p></div>
+  </section>
+
+  <section class="case-sec">
+    <div class="label"><span class="n">07</span><h2>Results</h2></div>
+    <div class="prose"><ul>
+<li>Serves <strong>4.5M product enrollments</strong> (8×) and ~250K Voices (5×) across 11 marketplaces, at <strong>~900 requests/sec, 80 ms p90 and 99.99% availability</strong>, through capacity changes rather than another redesign.</li>
+<li>Products are claimed <strong>33% faster</strong>: average time-to-claim fell from ~48 to ~32 days and keeps falling as the program grows.</li>
+<li>Replaced four mass drops a day with an <strong>even, all-day release</strong>, removing the artificial peak behind ~30% of high-severity tickets.</li>
+<li>Relevance-based eligibility <strong>cut competition for scarce products by 90%</strong>.</li>
+<li>Moved off a vertically scaled relational database to a <strong>horizontally scalable read path</strong>, with product search for Voices as a bonus.</li>
+<li>What broke first at scale was the read path, as expected: Elasticsearch was the one component I scaled up by hand. The serverless write path scaled on its own.</li>
+</ul></div>
+  </section>
+
+  <section class="case-sec">
+    <div class="label"><span class="n">08</span><h2>Reflection</h2></div>
+    <div class="prose"><p><strong>My biggest mistake: changing two things at once.</strong> I staggered releases on the new path while the old database was still releasing four times a day. The new index legitimately held fewer recommendations at any moment, and my own parity check started reporting “missing” records. I had to back out, copy the old behavior exactly to get clean parity, finish the cutover, and only then turn staggering on. Lesson: <strong>migrate first, optimize second.</strong> Never let a behavior change ride along with a source-of-truth swap.</p>
+<p><strong>What I’d revisit:</strong> for a once-a-day batch with one consumer, I’d now land the batch as an S3 file and trigger from that instead of using Kinesis. It gives permanent replay from the file and no shards to provision for one daily spike.</p>
+<p><strong>What I mitigated but didn’t solve:</strong> when a thousand Voices want one unit, most still get a “no.” The data plane can flatten and narrow that contention; the durable fix, a reservation model at claim time, belongs to the downstream order flow, which was outside this project.</p></div>
+  </section>
+
+  <nav class="case-nav" aria-label="More case studies">
+    <a class="prev" href="agentic-ai-mcp.html"><span class="dir">← Previous</span><div class="t">Agentic AI / MCP</div></a>
+    <a class="next" href="llm-abuse-detection.html"><span class="dir">Next →</span><div class="t">LLM Abuse Detection</div></a>
+  </nav>
+
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Rishab Mantri</span>
+    <span><a href="mailto:rishab.mantri@gmail.com">rishab.mantri@gmail.com</a> · <a href="https://www.linkedin.com/in/rishabmantri/" target="_blank" rel="noopener">LinkedIn ↗</a></span>
+  </div>
+</footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('theme').addEventListener('click', function () {
+    var r = document.documentElement, next = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', next); try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agentic AI: MCP Integrations for Seller Assistant — Rishab Mantri</title>
+<meta name="description" content="Built and launched two MCP integrations for Amazon's Seller Assistant to all U.S. sellers: product benchmarking and root-cause analysis, with LLM-as-judge evals. Recommendation acceptance doubled." />
+<meta property="og:title" content="Agentic AI: MCP Integrations for Seller Assistant — case study by Rishab Mantri" />
+<meta property="og:description" content="Built and launched two MCP integrations for Amazon's Seller Assistant to all U.S. sellers: product benchmarking and root-cause analysis, with LLM-as-judge evals. Recommendation acceptance doubled." />
+<script>
+  (function(){ var r=document.documentElement,s; try{s=localStorage.getItem('theme');}catch(e){}
+    if(s) r.setAttribute('data-theme',s);
+    else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches) r.setAttribute('data-theme','dark'); })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="case.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a href="../index.html" class="brand"><b>RM</b>&nbsp;Rishab Mantri</a>
+    <div class="topbar-tools">
+      <a class="back" href="../index.html#projects">← <span class="long">all </span>projects</a>
+      <button class="icon-btn" id="theme" aria-label="Toggle dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+
+  <section class="case-head">
+    <span class="eyebrow">Case study 06 / 06</span>
+    <h1>Agentic AI: MCP Integrations for Seller Assistant</h1>
+    <p class="lede">Sellers ask Amazon’s <strong style="color:var(--ink)">Seller Assistant</strong> how their products compare and why sales are lagging, but it couldn’t answer from real data. I built and launched two MCP integrations, product benchmarking and root-cause analysis, to all U.S. sellers, with LLM-as-judge evals behind both. <strong style="color:var(--ink)">Recommendation acceptance doubled.</strong></p>
+    <dl class="facts"><div><dt>Role</dt><dd>Engineer, built &amp; launched</dd></div><div><dt>When</dt><dd>2026</dd></div><div><dt>Team</dt><dd>4 engineers + Seller Assistant team</dd></div><div><dt>Stack</dt><dd>MCP · LangChain/LangGraph · SageMaker · Airflow</dd></div></dl>
+  </section>
+  <div class="metrics"><div class="metric"><div class="num">2<span>×</span></div><div class="label">Recommendation acceptance: 32% → 64%</div></div><div class="metric"><div class="num">70 → 85<span>%</span></div><div class="label">Benchmarking answer precision, measured by LLM-as-judge evals</div></div><div class="metric"><div class="num">All U.S.</div><div class="label">Sellers reached at launch, not a small pilot</div></div></div>
+
+  <section class="case-sec">
+    <div class="label"><span class="n">01</span><h2>Context</h2></div>
+    <div class="prose"><p><strong>Seller Assistant</strong> is Amazon’s AI assistant for sellers. Two of the questions sellers most want answered are <em>how does my product compare to similar ones?</em> and <em>why are my sales lagging?</em> Without access to real data, an assistant can only guess at either.</p>
+<p>The data to answer them existed in two places. A <strong>real-time benchmarking service</strong> groups comparable products, and an <strong>explainable ML pipeline</strong> diagnoses why a product underperforms its peers. Neither was reachable from the conversation where sellers were asking.</p></div>
+  </section>
+
+  <section class="case-sec">
+    <div class="label"><span class="n">02</span><h2>Approach</h2></div>
+    <div class="prose"><div class="flow" role="img" aria-label="Seller asks then Seller Assistant then MCP tools then Data + models then Grounded answer"><div class="node"><b>Seller asks</b><small>in plain language</small></div><div class="arr" aria-hidden="true">→</div><div class="node"><b>Seller Assistant</b><small>agent picks a tool</small></div><div class="arr" aria-hidden="true">→</div><div class="node hl"><b>MCP tools</b><small>benchmarking · root cause</small></div><div class="arr" aria-hidden="true">→</div><div class="node"><b>Data + models</b><small>comparisons, 15-cause diagnosis</small></div><div class="arr" aria-hidden="true">→</div><div class="node"><b>Grounded answer</b><small>backed by real data</small></div></div>
+<p class="flow-cap">The agent calls our tools over MCP and answers from real data instead of guessing.</p>
+<ol>
+<li><strong>Agreed the contract first.</strong> We defined the integration contract and API surface with the Seller Assistant team before writing code, so both teams could build in parallel.</li>
+<li><strong>Benchmarking.</strong> One integration lets sellers ask how a product compares to similar products, including which comparison group it’s measured against. The comparisons come from a real-time benchmarking service: on-demand GPU embedding inference and Elasticsearch vector search group comparable products in under 4 seconds, replacing a weekly batch, across 1.1M products for 200K sellers.</li>
+<li><strong>Root-cause analysis.</strong> The other explains lagging sales against similar products across <strong>15 causes</strong>, using an explainable ML pipeline on SageMaker orchestrated with Airflow. Sellers see <em>why</em>, not just a score.</li>
+<li><strong>Built as MCP tools on LangChain/LangGraph</strong>, so the assistant calls them through a standard protocol rather than a bespoke integration per feature.</li>
+<li><strong>Measured with LLM-as-judge evals.</strong> Both integrations have eval suites that score answer quality. On benchmarking, they guided changes that raised <strong>precision from 70% to 85%</strong> and <strong>recall from 60% to 70%</strong>.</li>
+<li><strong>Launched broadly.</strong> Both went to all U.S. sellers rather than a small cohort, with success metrics and feedback collection defined up front.</li>
+</ol></div>
+  </section>
+
+  <section class="case-sec">
+    <div class="label"><span class="n">03</span><h2>Results</h2></div>
+    <div class="prose"><ul>
+<li><strong>Two MCP integrations launched to all U.S. sellers</strong> in Seller Assistant.</li>
+<li><strong>Recommendation acceptance doubled</strong>, from 32% to 64%, driven by the explainable root-cause pipeline.</li>
+<li>Benchmarking answers improved to <strong>85% precision and 70% recall</strong> (from 70% and 60%) under LLM-as-judge evals.</li>
+<li>Peer comparisons in <strong>under 4 seconds instead of a week</strong>, across 1.1M products for 200K sellers.</li>
+</ul></div>
+  </section>
+
+  <section class="case-sec">
+    <div class="label"><span class="n">04</span><h2>Trade-offs</h2></div>
+    <div class="prose"><p><strong>A standard protocol over bespoke wiring.</strong> Agreeing on MCP tool interfaces with a partner team took more coordination up front than a one-off integration, but the second integration reused the same path, and so can the next.</p>
+<p><strong>Evals over spot checks.</strong> Without evals, every prompt or retrieval change is a guess judged on a handful of examples. An LLM-as-judge suite gave a repeatable score, so we could tell whether a change actually helped before sellers saw it.</p>
+<p><strong>Explainable over opaque.</strong> A recommendation a seller doesn’t understand gets ignored. Showing which of the 15 causes is behind lagging sales is what made sellers act on it.</p></div>
+  </section>
+
+  <nav class="case-nav" aria-label="More case studies">
+    <a class="prev" href="seller-research-survey.html"><span class="dir">← Previous</span><div class="t">Seller Research Survey (0 → 1)</div></a>
+    <a class="next" href="vine-recommendation-redesign.html"><span class="dir">Next →</span><div class="t">Vine Recommendation Redesign</div></a>
+  </nav>
+
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Rishab Mantri</span>
+    <span><a href="mailto:rishab.mantri@gmail.com">rishab.mantri@gmail.com</a> · <a href="https://www.linkedin.com/in/rishabmantri/" target="_blank" rel="noopener">LinkedIn ↗</a></span>
+  </div>
+</footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('theme').addEventListener('click', function () {
+    var r = document.documentElement, next = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', next); try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+</script>
+</body>
+</html>

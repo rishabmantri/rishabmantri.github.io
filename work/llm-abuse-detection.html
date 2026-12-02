@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LLM Abuse Detection for Reviews — Rishab Mantri</title>
+<meta name="description" content="Led 4 engineers to replace a quarterly manual review with monthly screening of ~50K reviewers: a two-tier pipeline that catches copy-paste, LLM-generated and off-topic reviews and cut the abuse rate 76%." />
+<meta property="og:title" content="LLM Abuse Detection for Reviews — case study by Rishab Mantri" />
+<meta property="og:description" content="Led 4 engineers to replace a quarterly manual review with monthly screening of ~50K reviewers: a two-tier pipeline that catches copy-paste, LLM-generated and off-topic reviews and cut the abuse rate 76%." />
+<script>
+  (function(){ var r=document.documentElement,s; try{s=localStorage.getItem('theme');}catch(e){}
+    if(s) r.setAttribute('data-theme',s);
+    else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches) r.setAttribute('data-theme','dark'); })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="case.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a href="../index.html" class="brand"><b>RM</b>&nbsp;Rishab Mantri</a>
+    <div class="topbar-tools">
+      <a class="back" href="../index.html#projects">← <span class="long">all </span>projects</a>
+      <button class="icon-btn" id="theme" aria-label="Toggle dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+
+  <section class="case-head">
+    <span class="eyebrow">Case study 02 / 06</span>
+    <h1>LLM Abuse Detection for Reviews</h1>
+    <p class="lede">Bad actors in Amazon Vine were submitting copy-pasted, off-topic and AI-generated reviews, and the only way to remove them was a slow manual sweep once a quarter. I architected a <strong style="color:var(--ink)">two-tier detection pipeline</strong> and led 4 engineers to replace it with monthly screening of all ~50K active reviewers, <strong style="color:var(--ink)">cutting the abuse rate 76%</strong>.</p>
+    <dl class="facts"><div><dt>Role</dt><dd>System designer &amp; tech lead</dd></div><div><dt>When</dt><dd>Jun – Sep 2024</dd></div><div><dt>Team</dt><dd>4 engineers</dd></div><div><dt>Stack</dt><dd>Step Functions · Lambda · DynamoDB · SQL</dd></div></dl>
+  </section>
+  <div class="metrics"><div class="metric"><div class="num">76<span>%</span></div><div class="label">Lower abuse rate after the 3-strike model went live</div></div><div class="metric"><div class="num">~50K</div><div class="label">Active reviewers screened every month, up from a quarterly manual sweep</div></div><div class="metric"><div class="num">~95<span>%</span></div><div class="label">Fewer costly semantic checks: only the 5% flagged by rules reach them</div></div></div>
+
+  <section class="case-sec">
+    <div class="label"><span class="n">01</span><h2>Context</h2></div>
+    <div class="prose"><p><strong>Amazon Vine</strong> gives trusted reviewers free products in exchange for honest, useful reviews. That trust is the whole product, and it attracts abuse: reviews copy-pasted across products, emoji-only or near-empty reviews, reviewers who order and cancel at high rates, and a growing wave of <strong>LLM-generated reviews</strong>, some so careless they literally say “as an AI language model.”</p>
+<p>Removing bad actors was a <strong>manual process run once a quarter</strong>, costing about <strong>two weeks of manual review every quarter</strong>. There were no warnings and no middle ground: abuse went unchecked for months, then reviewers were removed in a batch.</p></div>
+  </section>
+
+  <section class="case-sec">
+    <div class="label"><span class="n">02</span><h2>The problem</h2></div>
+    <div class="prose"><p>Detection had to be automatic and continuous, but enforcement had real consequences. Wrongly removing a genuine reviewer hurts someone who did nothing wrong and erodes trust in the program.</p>
+<div class="callout"><p>The goal: screen every active reviewer regularly, spend compute only where it’s needed, and be confident before taking anything away from a real person.</p></div></div>
+  </section>
+
+  <section class="case-sec">
+    <div class="label"><span class="n">03</span><h2>Approach</h2></div>
+    <div class="prose"><div class="flow" role="img" aria-label="Reviews + activity then Tier 1: rules then Tier 2: semantic then Strike ledger then Enforce"><div class="node"><b>Reviews + activity</b><small>review text and order behavior</small></div><div class="arr" aria-hidden="true">→</div><div class="node"><b>Tier 1: rules</b><small>SQL · copy-paste, cancellations, blatant LLM text</small></div><div class="arr" aria-hidden="true">→</div><div class="node hl"><b>Tier 2: semantic</b><small>only suspicious reviews, batched per reviewer</small></div><div class="arr" aria-hidden="true">→</div><div class="node"><b>Strike ledger</b><small>DynamoDB · status + strikes</small></div><div class="arr" aria-hidden="true">→</div><div class="node"><b>Enforce</b><small>warn → ban at 3 strikes</small></div></div>
+<p class="flow-cap">Cheap deterministic checks run on all ~50K reviewers each month; the expensive check sees only the ~5% they flag.</p>
+<ol>
+<li><strong>Tier 1: deterministic rules for the obvious cases.</strong> A SQL data pipeline, orchestrated with Step Functions and Lambda, flags copy-pasted reviews, empty or emoji-only reviews, abnormal cancellation behavior and blatant LLM text. These are cheap, explainable and easy to audit.</li>
+<li><strong>Tier 2: semantic checks only where needed.</strong> Only the ~5% of reviewers flagged by the rules reach this tier, about 95% fewer costly checks than screening everyone. Their reviews that are off-topic for the product and score low on insightfulness are batched per reviewer, and the text is analyzed against the products to see whether the reviews actually match. Looking at a reviewer’s pattern, not a single review, cuts down on one-off false alarms.</li>
+<li><strong>A strike ledger instead of instant bans.</strong> Every finding is recorded in DynamoDB with the reviewer’s status and strike count. Lesser offenses trigger warnings; three strikes means removal from the program. A short buffer before account closure leaves room to catch mistakes.</li>
+<li><strong>Shipped in phases.</strong> Phase 1 handled high-severity offenses directly, phase 2 added warnings for lesser ones, and phase 3 completed the 3-strike system. Each phase was useful on its own, and the extensible design meant each one built on the last instead of being rewritten.</li>
+<li><strong>Unblocked data access.</strong> Worked with the data permissions team to get the pipeline access to review text at scale, which the whole design depended on.</li>
+</ol></div>
+  </section>
+
+  <section class="case-sec">
+    <div class="label"><span class="n">04</span><h2>Results</h2></div>
+    <div class="prose"><ul>
+<li><strong>Abuse rate down 76%</strong> once the 3-strike model was live; <strong>200 policy-violating reviewers</strong> flagged on the first run.</li>
+<li>Replaced a quarterly manual sweep with <strong>monthly automated screening of all ~50K active reviewers</strong>, eliminating two weeks of manual review each quarter.</li>
+<li><strong>~95% fewer costly semantic checks</strong>, because rules route only the 5% of flagged reviewers to tier 2.</li>
+<li><strong>Graduated enforcement</strong>: reviewers now get warnings before removal, which reduced erroneous bans and made the program fairer for honest reviewers.</li>
+<li>Delivered <strong>three enforcement tiers in a single four-month build</strong> with a team of four.</li>
+</ul></div>
+  </section>
+
+  <section class="case-sec">
+    <div class="label"><span class="n">05</span><h2>Trade-offs</h2></div>
+    <div class="prose"><p><strong>Cheap first, expensive only where needed.</strong> Running semantic analysis on every reviewer would have been costly and slow. Putting deterministic rules in front meant the expensive tier only sees the ~5% of suspicious reviewers, and the obvious cases get a clear, explainable reason.</p>
+<p><strong>Precision over speed of punishment.</strong> Warnings, strikes and a buffer before closure mean a bad actor stays in the program a little longer than an instant ban would allow. That was a deliberate choice: when the action is removing a real person, being right matters more than being first.</p>
+<p>I’ve kept specific detection thresholds off this page on purpose: publishing them would make the rules easier to evade.</p></div>
+  </section>
+
+  <nav class="case-nav" aria-label="More case studies">
+    <a class="prev" href="vine-recommendation-redesign.html"><span class="dir">← Previous</span><div class="t">Vine Recommendation Redesign</div></a>
+    <a class="next" href="priority-scoring.html"><span class="dir">Next →</span><div class="t">Recommendation Priority Scoring</div></a>
+  </nav>
+
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Rishab Mantri</span>
+    <span><a href="mailto:rishab.mantri@gmail.com">rishab.mantri@gmail.com</a> · <a href="https://www.linkedin.com/in/rishabmantri/" target="_blank" rel="noopener">LinkedIn ↗</a></span>
+  </div>
+</footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('theme').addEventListener('click', function () {
+    var r = document.documentElement, next = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', next); try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+</script>
+</body>
+</html>

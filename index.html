@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Rishab Mantri — Senior Software Engineer</title>
-<meta name="description" content="Senior software engineer at Amazon building distributed systems, search, and data platforms at marketplace scale." />
+<title>Rishab Mantri — Software Engineer · Distributed Systems &amp; GenAI</title>
+<meta name="description" content="Backend engineer with 7 years building large-scale distributed systems, 6 at Amazon: Amazon Vine's data platform, event pipelines, and production GenAI and agentic systems." />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -190,6 +190,7 @@
 
   /* PROJECTS */
   .proj-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+  .proj-grid > .proj:last-child:nth-child(odd) { grid-column:1 / -1; }
   .proj { display:block; text-decoration:none; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:26px; transition:border-color .2s, transform .15s; box-shadow:var(--shadow); }
   .proj:hover { border-color:var(--accent); transform:translateY(-3px); }
   .proj .top { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px; }
@@ -279,26 +280,25 @@
         <span>Seattle, WA</span>
       </div>
       <h1 class="reveal">Rishab <span class="accent">Mantri</span></h1>
-      <p class="lede reveal">Senior software engineer focused on backend systems, search, and scale — I build services that stay fast and trustworthy as a $7.2B marketplace grows.</p>
+      <p class="lede reveal">Backend engineer with 7 years building large-scale distributed systems, 6 at Amazon. I design data platforms that hold up as programs grow, and ship production GenAI and agentic systems on top of them.</p>
       <div class="cta-row reveal">
         <a class="btn btn-primary" href="#contact">Get in touch
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <!-- [PLACEHOLDER: link to your résumé PDF, e.g. ./resume.pdf] -->
-        <a class="btn btn-ghost" href="[PLACEHOLDER: resume.pdf URL]" target="_blank" rel="noopener">Download résumé</a>
+        <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener">Download résumé</a>
       </div>
       <div class="metrics reveal">
         <div class="metric">
-          <div class="num"><span>$7.2B</span></div>
-          <div class="label">GMS marketplace data platform I re-architected</div>
+          <div class="num"><span>4.5M</span></div>
+          <div class="label">Product enrollments on the Vine data platform I led the re-architecture of, at 99.99% availability</div>
         </div>
         <div class="metric">
-          <div class="num"><span>200K</span>/day</div>
-          <div class="label">Accounts screened by abuse-detection systems I built</div>
+          <div class="num"><span>80%</span></div>
+          <div class="label">Faster incident triage with the multi-agent on-call assistant I built</div>
         </div>
         <div class="metric">
-          <div class="num"><span>67%</span></div>
-          <div class="label">Latency cut on the Elasticsearch ingestion pipeline</div>
+          <div class="num"><span>$1.1M</span>/yr</div>
+          <div class="label">Seller losses prevented with cancellation-prevention logic</div>
         </div>
       </div>
     </div>
@@ -313,8 +313,8 @@
       </div>
       <div class="about-grid">
         <div class="reveal">
-          <p>I'm a software engineer at Amazon in Seattle with <strong>6+ years</strong> building distributed systems, data platforms, and search infrastructure that operate at marketplace scale. I own the backend behind a <strong>$7.2B GMS marketplace</strong> and the real-time pipelines that keep it fast and trustworthy.</p>
-          <p>My work runs from deep systems — Elasticsearch ranking, async ingestion, abuse detection at 200K accounts a day — to shipping production GenAI features on AWS Bedrock. I'm just as comfortable running a six-team launch as I am tuning a query.</p>
+          <p>I'm a software engineer at Amazon in Seattle with <strong>7 years</strong> building large-scale distributed systems, 6 of them at Amazon. I led the re-architecture of <strong>Amazon Vine's product-review data platform</strong>, which now serves 4.5M product enrollments across 11 marketplaces at 99.99% availability.</p>
+          <p>My work runs from event pipelines, CQRS and search to production GenAI and agentic systems on AWS Bedrock, SageMaker and MCP. I've led launches across 6 teams and 3 new countries, and mentored 8 engineers, 6 of whom were promoted.</p>
           <p>I'm exploring senior engineering roles where backend depth and cross-team ownership are the job. The fastest way to reach me is email.</p>
         </div>
         <div class="reveal">
@@ -324,8 +324,8 @@
           <div class="factsheet">
             <div><span>Role</span><span>Software Engineer II, Amazon</span></div>
             <div><span>Based in</span><span>Seattle, WA</span></div>
-            <div><span>Experience</span><span>6+ years</span></div>
-            <div><span>Focus</span><span>Backend · Distributed systems</span></div>
+            <div><span>Experience</span><span>7 years (6 at Amazon)</span></div>
+            <div><span>Focus</span><span>Distributed systems · GenAI</span></div>
           </div>
         </div>
       </div>
@@ -341,34 +341,34 @@
       </div>
       <div class="impact-grid">
         <div class="impact reveal" data-idx="01">
-          <div class="big">$7.2B</div>
-          <h3>Re-architected the marketplace data layer</h3>
-          <p>Split a monolithic API into decoupled merchant- and brand-level endpoints for 900+ brands, unlocking access regardless of portfolio size.</p>
+          <div class="big">8×</div>
+          <h3>Re-architected Amazon Vine's data platform</h3>
+          <p>Led 5 engineers from legacy RDS to CQRS (DynamoDB + Elasticsearch) with a zero-downtime cutover: 4.5M enrollments, 99.99% availability, products claimed 33% faster.</p>
         </div>
         <div class="impact reveal" data-idx="02">
-          <div class="big">200K/day</div>
-          <h3>Built high-throughput abuse detection</h3>
-          <p>Step Functions + Lambda pipeline auto-actioning duplicate, LLM-generated, and high-cancellation reviews — replacing manual moderation.</p>
+          <div class="big">80%</div>
+          <h3>Built a multi-agent on-call assistant</h3>
+          <p>An orchestrator routes to subagents for logs and metrics, past tickets and code changes, each with a minimal MCP toolset. Triage fell from 25 to 5 minutes and LLM cost 70%.</p>
         </div>
         <div class="impact reveal" data-idx="03">
-          <div class="big">67%</div>
-          <h3>Cut Elasticsearch ingestion latency</h3>
-          <p>Refactored the Lambda → S3 → ES sync from 9 hours to 3, directly improving seller data freshness.</p>
+          <div class="big">76%</div>
+          <h3>Cut reviewer abuse</h3>
+          <p>Two-tier trust &amp; safety pipeline screening ~50K reviewers monthly; SQL rules send only the 5% flagged to costly semantic checks, feeding a 3-strike model.</p>
         </div>
         <div class="impact reveal" data-idx="04">
-          <div class="big">+27%</div>
-          <h3>Lifted cold-start product claim rate</h3>
-          <p>Solo-designed a configurable Elasticsearch ranking architecture for new (≤90-day) products, decoupled from hard-coded logic.</p>
+          <div class="big">72%</div>
+          <h3>Faster first reviews for new products</h3>
+          <p>Technical lead for Vine Pre-Release across 6 teams: time-to-first-review fell from 39 to 11 days, shipped 2 months ahead of Amazon Accelerate.</p>
         </div>
         <div class="impact reveal" data-idx="05">
-          <div class="big">80.5%</div>
-          <h3>Resolved a P0 order-failure crisis</h3>
-          <p>Diagnosed and fixed a cross-border failure spike — error rate fell from ~60% to 15% within weeks.</p>
+          <div class="big">2×</div>
+          <h3>Recommendation acceptance via agentic AI</h3>
+          <p>Two MCP integrations for Seller Assistant, launched to all U.S. sellers; explainable root-cause analysis took acceptance from 32% to 64%, measured with LLM-as-judge evals.</p>
         </div>
         <div class="impact reveal" data-idx="06">
-          <div class="big">25K / 40K</div>
-          <h3>Drove international expansion</h3>
-          <p>Sole technical advisor across India, Brazil, and Mexico — onboarded 8 engineers; enrollments and orders in the first two months.</p>
+          <div class="big">$1.1M/yr</div>
+          <h3>Seller losses prevented</h3>
+          <p>Cancellation-prevention logic blocks ~1,500 non-compliant cancellations a month; a React/TypeScript investigation tool cut support tickets 80%.</p>
         </div>
       </div>
     </div>
@@ -391,13 +391,17 @@
             <h3>Software Engineer II</h3>
             <div class="org">Amazon · Selling Partner Experience · Seattle, WA</div>
             <ul>
-              <li><strong>Re-architected the $7.2B TTM GMS data layer</strong> for 900+ brands — split a monolithic API into decoupled merchant- and brand-level endpoints and led the cross-team design reviews.</li>
-              <li><strong>Tech-led a Pre-Release launch across 6 independent teams</strong> as lead of a 5-engineer team — cut time-to-first-review from 39 to 11 days, with 51% of ~16.5K enrolled products getting day-one reviews, shipped two months ahead of deadline.</li>
-              <li><strong>Built an abuse-detection system processing 200K accounts/day</strong> (Step Functions + Lambda) — zero-touch enforcement against duplicate, LLM-generated, and high-cancellation reviews.</li>
-              <li><strong>Designed a configurable recommendation priority-scoring architecture</strong> on Elasticsearch — lifted cold-start product claim rate 27% without coupling to existing logic.</li>
-              <li><strong>Cut Elasticsearch ingestion latency 67%</strong> (9h → 3h) and eliminated ~1,500 illegal order cancellations/month.</li>
-              <li><strong>Shipped production GenAI on AWS Bedrock</strong> — a feedback analyzer auto-generating structured Slack digests from team feedback.</li>
-              <li><strong>Drove $80K+ annualized cost savings</strong> as team cost champion; led design reviews and mentored 2 junior SDEs.</li>
+              <li><strong>Led 5 engineers to re-architect Amazon Vine's data platform</strong> from legacy RDS to CQRS (DynamoDB source of truth, Elasticsearch reads) with a zero-downtime, 4-stage cutover. It now serves 4.5M product enrollments (8×) across 11 marketplaces at ~900 requests/sec, 80 ms p90 and 99.99% availability, and products are claimed 33% faster (48→32 days).</li>
+              <li><strong>Designed the fault-tolerant event pipeline feeding Vine's read layer</strong> (Kinesis → SQS → DynamoDB Streams → Elasticsearch) and replaced all-at-once product releases with staggered batches, removing the traffic spikes behind ~30% of high-severity tickets; an insightfulness-based eligibility filter cut competition for scarce products 90%.</li>
+              <li><strong>Tech lead for a real-time product benchmarking service</strong> that replaced a weekly batch pipeline: on-demand GPU embedding inference with Elasticsearch vector search groups comparable products; led 4 engineers through launch. Sellers get peer comparisons in under 4 seconds instead of a week, across 1.1M products for 200K sellers.</li>
+              <li><strong>Technical lead for Vine Pre-Release across 6 cross-functional teams:</strong> set the roadmap, ran design reviews, and shipped 2 months ahead of Amazon's Accelerate seller conference. Time-to-first-review fell 72% (39→11 days), and 51% of products launched with reviews.</li>
+              <li><strong>Owned operational excellence for 4 production Java services:</strong> SLOs, CloudWatch alarms and dashboards, on-call runbooks, and CI/CD with test gates (AWS CDK, Docker on ECS); right-sized logging and retention to save $80K+/yr.</li>
+              <li><strong>Architected a two-tier trust &amp; safety pipeline</strong> (Step Functions, Lambda, DynamoDB) and led 4 engineers to replace a manual quarterly review with monthly screening of all ~50K active reviewers. SQL rules limit costly semantic checks to the 5% flagged (~95% fewer), feeding a 3-strike model that cut the abuse rate 76%.</li>
+              <li><strong>Prevented ~$1.1M/yr in seller losses</strong> with cancellation-prevention logic blocking ~1,500 non-compliant cancellations a month; built a React/TypeScript investigation tool that cut support tickets 80% (60→10/week).</li>
+              <li><strong>Designed and built a multi-agent on-call assistant:</strong> an orchestrator routes to subagents for logs and metrics, past tickets, and recent code changes, each with a minimal MCP toolset. Cut triage time 80% (25→5 min), LLM cost 70%, and open tickets at the weekly handoff from 25 to 7.</li>
+              <li><strong>Built and launched two LangChain/LangGraph-based MCP integrations for Seller Assistant</strong> to all U.S. sellers: product benchmarking, and root-cause analysis across 15 causes using an explainable ML pipeline (SageMaker, Airflow) that doubled recommendation acceptance (32%→64%). LLM-as-judge evals raised benchmarking precision 70%→85% and recall 60%→70%.</li>
+              <li><strong>Sole technical advisor for Vine's launch in India, Brazil, and Mexico,</strong> onboarding 8 engineers across 3 markets; reached 25K enrollments and 40K orders in 2 months.</li>
+              <li><strong>Mentored 8 engineers (6 promoted)</strong> through design and code reviews and onboarded 4 hires; ran monthly AI-fluency workshops for ~50 engineers and turned a hackathon prototype into a Bedrock/Claude feedback-digest tool used by 14 teams.</li>
             </ul>
           </div>
         </article>
@@ -409,10 +413,11 @@
           </div>
           <div>
             <h3>Software Engineer I</h3>
-            <div class="org">Amazon · Brand Tools &amp; Seller Central · Seattle, WA</div>
+            <div class="org">Amazon · Selling Partner Experience · Seattle, WA</div>
             <ul>
-              <li><strong>Unified Brand Catalog Manager and CX Metrics</strong> into a single Seller Central tab — improved access for 1,200+ Retail Managed Brands and saved ~$50K/year in operational overhead.</li>
-              <li>Built and maintained core Brand Dashboard features tracking price competitiveness, in-stock rate, and selection coverage — used daily by brand managers across Amazon.</li>
+              <li><strong>Self-identified and fixed the scaling bottleneck in the Elasticsearch pipeline</strong> behind Customer Experience Metrics, the data layer for a $7.2B-GMS platform serving 900+ brands, as data grew 370 GB→1 TB. Sync time fell 67% (9→3 hrs), throttling failures went from 272/month to zero, and the design became the org's scaling standard.</li>
+              <li><strong>Led 4 engineers to retire a legacy brand-catalog tool,</strong> rebuilding its core workflows as a React/TypeScript metrics tab for 1,200+ brands; saved $50K/yr and ~1 engineer of ongoing maintenance.</li>
+              <li><strong>Built the image-validation service (~50K images/week)</strong> for a cross-team email campaign that lifted weekly ordered product sales 286%.</li>
             </ul>
           </div>
         </article>
@@ -421,33 +426,9 @@
       <div class="subhead reveal"><span class="eyebrow">Earlier experience</span></div>
 
       <div class="pastrole reveal">
-        <span class="pr-title"><b>Software Engineer</b> · U.S. Small Business Administration <span class="loc">· Tempe, AZ</span></span>
-        <span class="pr-date">Jun 2020 – Sep 2020</span>
-        <p>Delivered .NET-based internal loan-management tools that modernized manual SBA workflows.</p>
-      </div>
-
-      <div class="pastrole reveal">
         <span class="pr-title"><b>Software Engineer</b> · American Airlines <span class="loc">· Tempe, AZ</span></span>
-        <span class="pr-date">Feb 2020 – Mar 2020</span>
-        <p>Refactored a crew-operations mobile app with Java &amp; Spring Boot, improving maintainability and runtime stability.</p>
-      </div>
-
-      <div class="pastrole reveal">
-        <span class="pr-title"><b>Software Engineering Intern</b> · Blue Shield of California <span class="loc">· San Francisco, CA</span></span>
-        <span class="pr-date">Jun 2019 – Aug 2019</span>
-        <p>Engineered REST APIs on IBM platform (+10% response time) and tuned an ML model for insurance-cost prediction to 96.7% accuracy.</p>
-      </div>
-
-      <div class="pastrole reveal">
-        <span class="pr-title"><b>Student Web Developer</b> · Arizona State University <span class="loc">· Tempe, AZ</span></span>
-        <span class="pr-date">Sep 2018 – May 2019</span>
-        <p>Built custom Drupal modules and advanced site search, improving content discoverability across university web properties.</p>
-      </div>
-
-      <div class="pastrole reveal">
-        <span class="pr-title"><b>Associate Software Engineer</b> · Oscprofessionals <span class="loc">· Nagpur, India</span></span>
-        <span class="pr-date">Jan 2017 – Dec 2017</span>
-        <p>Led a 5-engineer Android team shipping apps to 100K+ downloads; built an ML model for salesman route optimization from historical sales data.</p>
+        <span class="pr-date">Dec 2019 – Aug 2020</span>
+        <p>Built and refactored Java/Spring Boot services for a crew-travel platform supporting ~6,800 daily flights; cut p90 latency 38% (1.2 s → 0.75 s) and support tickets 20%.</p>
       </div>
 
       <div class="subhead reveal"><span class="eyebrow">Education</span></div>
@@ -456,8 +437,8 @@
         <span>2019</span>
       </div>
       <div class="edu reveal">
-        <span><b>B.E., Computer Science</b> · Ramdeobaba College of Engineering &amp; Management · Nagpur</span>
-        <span>2013 – 2017</span>
+        <span><b>B.E., Computer Science</b> · Shri Ramdeobaba College of Engineering · Nagpur, India</span>
+        <span>2017</span>
       </div>
     </div>
   </section>
@@ -471,38 +452,84 @@
       </div>
       <div class="skills-grid">
         <div class="skillcat reveal">
-          <h3>Languages &amp; Backend</h3>
+          <h3>Languages &amp; frameworks</h3>
           <div class="chips">
             <span class="chip">Java</span>
-            <span class="chip">Spring Boot</span>
-            <span class="chip">Microservices</span>
-            <span class="chip">Distributed systems</span>
-            <span class="chip">REST APIs</span>
+            <span class="chip">Python</span>
+            <span class="chip">TypeScript</span>
+            <span class="chip">JavaScript</span>
             <span class="chip">SQL</span>
+            <span class="chip">Spring Boot</span>
+            <span class="chip">Node.js</span>
+            <span class="chip">React</span>
           </div>
         </div>
         <div class="skillcat reveal">
-          <h3>AWS &amp; Infrastructure</h3>
+          <h3>Backend &amp; data</h3>
+          <div class="chips">
+            <span class="chip">Microservices</span>
+            <span class="chip">Event-driven architecture</span>
+            <span class="chip">CQRS</span>
+            <span class="chip">REST APIs</span>
+            <span class="chip">DynamoDB</span>
+            <span class="chip">Elasticsearch</span>
+            <span class="chip">PostgreSQL</span>
+            <span class="chip">Kinesis</span>
+            <span class="chip">SQS</span>
+          </div>
+        </div>
+        <div class="skillcat reveal">
+          <h3>Cloud &amp; infrastructure</h3>
           <div class="chips">
             <span class="chip">AWS Lambda</span>
-            <span class="chip">Bedrock</span>
-            <span class="chip">S3</span>
-            <span class="chip">DynamoDB</span>
-            <span class="chip">SQS</span>
             <span class="chip">Step Functions</span>
             <span class="chip">EC2</span>
-            <span class="chip">Elasticsearch</span>
+            <span class="chip">ECS</span>
+            <span class="chip">EKS</span>
+            <span class="chip">S3</span>
+            <span class="chip">IAM</span>
+            <span class="chip">CloudWatch</span>
+            <span class="chip">AWS CDK</span>
+            <span class="chip">CloudFormation</span>
+            <span class="chip">Docker</span>
+            <span class="chip">Kubernetes</span>
           </div>
         </div>
         <div class="skillcat reveal">
-          <h3>Domains &amp; Practices</h3>
+          <h3>AI / ML</h3>
           <div class="chips">
-            <span class="chip">GenAI / Agentic AI</span>
-            <span class="chip">Search &amp; ranking</span>
-            <span class="chip">System design</span>
-            <span class="chip">Async pipelines</span>
-            <span class="chip">Cost optimization</span>
-            <span class="chip">Cross-team leadership</span>
+            <span class="chip">AWS Bedrock</span>
+            <span class="chip">Claude</span>
+            <span class="chip">SageMaker</span>
+            <span class="chip">Apache Airflow</span>
+            <span class="chip">MCP</span>
+            <span class="chip">LangChain</span>
+            <span class="chip">LangGraph</span>
+            <span class="chip">Multi-agent systems</span>
+            <span class="chip">LLM-as-judge evals</span>
+            <span class="chip">Embeddings</span>
+            <span class="chip">Vector search</span>
+            <span class="chip">GPU inference</span>
+          </div>
+        </div>
+        <div class="skillcat reveal">
+          <h3>Reliability &amp; delivery</h3>
+          <div class="chips">
+            <span class="chip">High availability</span>
+            <span class="chip">SLOs</span>
+            <span class="chip">Observability</span>
+            <span class="chip">On-call</span>
+            <span class="chip">CI/CD</span>
+            <span class="chip">Unit &amp; integration testing</span>
+          </div>
+        </div>
+        <div class="skillcat reveal">
+          <h3>Leadership</h3>
+          <div class="chips">
+            <span class="chip">Technical leadership</span>
+            <span class="chip">Cross-team launches</span>
+            <span class="chip">Mentoring</span>
+            <span class="chip">Design reviews</span>
           </div>
         </div>
       </div>
@@ -517,26 +544,36 @@
         <h2>Projects</h2>
       </div>
       <div class="proj-grid">
-        <!-- Add live/repo links where you have them; placeholders left otherwise. -->
-        <a class="proj reveal" href="[PLACEHOLDER: project link]" target="_blank" rel="noopener">
+        <!-- Each card opens its case study in /work. -->
+        <a class="proj reveal" href="work/vine-recommendation-redesign.html">
+          <div class="top"><h3>Vine Recommendation Redesign</h3><span class="arrow">↗</span></div>
+          <p>Led 5 engineers to rebuild Vine's data platform on DynamoDB + Elasticsearch with a zero-downtime cutover: 4.5M enrollments (8×) across 11 marketplaces at 99.99% availability.</p>
+          <div class="stack"><span>DynamoDB</span><span>Elasticsearch</span><span>Kinesis</span><span>SQS</span></div>
+        </a>
+        <a class="proj reveal" href="work/llm-abuse-detection.html">
+          <div class="top"><h3>LLM Abuse Detection</h3><span class="arrow">↗</span></div>
+          <p>Led 4 engineers to replace a quarterly manual sweep with monthly screening of ~50K reviewers: cheap SQL rules send only 5% to costly semantic checks. Cut the abuse rate 76%.</p>
+          <div class="stack"><span>Step Functions</span><span>Lambda</span><span>DynamoDB</span></div>
+        </a>
+        <a class="proj reveal" href="work/priority-scoring.html">
           <div class="top"><h3>Recommendation Priority Scoring</h3><span class="arrow">↗</span></div>
           <p>A configurable Elasticsearch ranking layer that surfaced cold-start products without coupling to existing logic — lifted claim rates 27% and stayed reusable across future programs.</p>
           <div class="stack"><span>Java</span><span>Elasticsearch</span><span>AWS</span></div>
         </a>
-        <a class="proj reveal" href="[PLACEHOLDER: project link]" target="_blank" rel="noopener">
+        <a class="proj reveal" href="work/genai-feedback-analyzer.html">
           <div class="top"><h3>GenAI Feedback Analyzer</h3><span class="arrow">↗</span></div>
-          <p>A production GenAI service on AWS Bedrock that summarizes recurring team feedback into structured Slack digests, replacing hours of manual triage.</p>
+          <p>A solo hackathon prototype on AWS Bedrock and Claude that became a shared feedback-digest tool used by 14 teams, replacing hours of manual triage.</p>
           <div class="stack"><span>AWS Bedrock</span><span>Lambda</span><span>GenAI</span></div>
         </a>
-        <a class="proj reveal" href="[PLACEHOLDER: project link]" target="_blank" rel="noopener">
+        <a class="proj reveal" href="work/seller-research-survey.html">
           <div class="top"><h3>Seller Research Survey (0 → 1)</h3><span class="arrow">↗</span></div>
           <p>Incubated a seller-research product from scratch as the sole engineer; earned enough validation that it now has a dedicated 8-person team scaling it.</p>
           <div class="stack"><span>0→1</span><span>Full-stack</span><span>AWS</span></div>
         </a>
-        <a class="proj reveal" href="[PLACEHOLDER: project link]" target="_blank" rel="noopener">
+        <a class="proj reveal" href="work/agentic-ai-mcp.html">
           <div class="top"><h3>Agentic AI / MCP</h3><span class="arrow">↗</span></div>
-          <p>An MCP-based agentic project taken to full-scale beta — substantiating real, current agentic-AI experience beyond prototypes.</p>
-          <div class="stack"><span>MCP</span><span>Agentic AI</span><span>AWS Bedrock</span></div>
+          <p>Two MCP integrations for Amazon's Seller Assistant, launched to all U.S. sellers: benchmarking and root-cause analysis. Recommendation acceptance doubled, measured with LLM-as-judge evals.</p>
+          <div class="stack"><span>MCP</span><span>LangGraph</span><span>SageMaker</span></div>
         </a>
       </div>
     </div>
